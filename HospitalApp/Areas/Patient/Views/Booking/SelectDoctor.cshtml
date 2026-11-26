@@ -1,0 +1,31 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<HospitalApp.Models.Doctor>
+@{
+    ViewData["Title"] = "Select Doctor";
+}
+
+<h2 class="h3 mb-4 text-gray-800">Select a Doctor</h2>
+<div class="row">
+    @foreach (var doctor in Model)
+    {
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body text-center">
+                    <!-- Dynamic Avatar based on Doctor Name -->
+                    <img src="https://ui-avatars.com/api/?name=@doctor.Name&background=4e73df&color=fff&size=128&rounded=true"
+                         class="img-profile rounded-circle mb-3"
+                         style="width: 100px; height: 100px;"
+                         alt="@doctor.Name" />
+                         
+                    <h5 class="card-title font-weight-bold text-primary">@doctor.Name</h5>
+                    <p class="card-text text-gray-600">@doctor.Specialization</p>
+                    <a asp-area="Patient" asp-controller="Booking" asp-action="BookAppointment" asp-route-doctorId="@doctor.Id" class="btn btn-primary btn-sm">Book Now</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

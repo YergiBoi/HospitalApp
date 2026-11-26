@@ -1,0 +1,41 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model HospitalApp.Models.Doctor
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<h2>Details for @Model.Name</h2>
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Specialization</h5>
+        <p class="card-text">Status: @(Model.IsActive ? "Active" : "Inactive")</p>
+    </div>
+</div>
+
+<h3>Appointments</h3>
+@if (Model.Appointments != null && Model.Appointments.Any())
+{
+    <table class="table">
+        <thead><tr><th>Patient</th><th>Date</th><th>Time</th></tr></thead>
+        <tbody>
+            @foreach (var apt in Model.Appointments)
+            {
+                <tr>
+                    <td>@apt.PatientName</td>
+                    <td>@apt.AppointmentDate.ToShortDateString()</td>
+                    <td>@apt.AppointmentTime.ToString(@"hh\:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No appointments scheduled.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

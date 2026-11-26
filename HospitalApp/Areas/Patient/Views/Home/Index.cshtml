@@ -1,0 +1,44 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "Patient Portal";
+}
+
+<div class="row align-items-center">
+    <div class="col-lg-6">
+        <!-- Hero Text -->
+        <div class="p-5">
+            <h1 class="h3 mb-4 text-gray-800">Welcome to HospitalApp</h1>
+            <p class="mb-4 text-gray-600">Professional healthcare at your fingertips. Book your appointment with our top specialists today.</p>
+            <a asp-area="Patient" asp-controller="Booking" asp-action="SelectDoctor" class="btn btn-primary btn-lg shadow-sm">Book an Appointment</a>
+            <a asp-area="Patient" asp-controller="History" asp-action="Index" class="btn btn-secondary btn-lg shadow-sm ml-2">View History</a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <!-- Hero Image (Using existing theme asset) -->
+        <img src="~/theme/img/undraw_posting_photo.svg" class="img-fluid" alt="Medical Illustration" style="max-height: 400px;">
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-info mb-2">Book Appointment</h5>
+                <p class="text-gray-600 small">Select from our list of certified doctors and choose a time slot that fits your schedule.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-success mb-2">View History</h5>
+                <p class="text-gray-600 small">Track your past and upcoming medical appointments and view your consultation history.</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+## WORKSPACE EXECUTIVE SUMMARY (YAML)
+# Generated: 2026-11-26T21:10:07.7115184+02:00
+# Root: D:\source\code\account management\code\HospitalApp
+Architecture:
+  Type: Backend (C#/.NET)
+  Scale: 25 relevant source files
+  Components: 0
+  Controllers: 9
+  Models: 3
+  Services: 0
+---
+- File: HospitalApp\HospitalApp.csproj
+  Preview: "<Project Sdk='Microsoft.NET.Sdk.Web'>  <PropertyGroup>   <TargetFramework>net10.0</TargetFramework>   <Nullable>enable</Nullable>   <ImplicitUsings>en..."
+- File: HospitalApp.slnx
+  Preview: "<Solution>  <Project Path='HospitalApp/HospitalApp.csproj' /> </Solution> "
+- File: HospitalApp\appsettings.Development.json
+  Preview: "{  'Logging': {   'LogLevel': {    'Default': 'Information',    'Microsoft.AspNetCore': 'Warning'   }  } } "
+- File: HospitalApp\appsettings.json
+  Preview: "{  'Logging': {   'LogLevel': {    'Default': 'Information',    'Microsoft.AspNetCore': 'Warning'   }  },  'AllowedHosts': '*' } "
+- File: HospitalApp\Program.cs
+  Preview: "using HospitalApp.DataAccess; using Microsoft.EntityFrameworkCore; var builder = WebApplication.CreateBuilder(args);  builder.Services.AddControllersW..."
+- File: HospitalApp\Controllers\HomeController.cs
+  Symbols: [Index, HomeController]
+  Preview: "using HospitalApp.Models; using Microsoft.AspNetCore.Mvc; using System.Diagnostics; namespace HospitalApp.Controllers; public class HomeController : C..."
+- File: HospitalApp\DataAccess\HospitalContext.cs
+  Symbols: [HospitalContext]
+  Preview: "using HospitalApp.DataAccess.Configurations; using HospitalApp.Models; using Microsoft.EntityFrameworkCore; using System.Reflection.Emit; namespace Ho..."
+- File: HospitalApp\Models\Appointment.cs
+  Symbols: [Appointment]
+  Preview: "using System.ComponentModel.DataAnnotations; namespace HospitalApp.Models; public class Appointment {   public int Id { get; set; }   [Required]   pub..."
+- File: HospitalApp\Models\Doctor.cs
+  Symbols: [Doctor]
+  Preview: "namespace HospitalApp.Models; public class Doctor {   public int Id { get; set; }   public string Name { get; set; } = string.Empty;   public string S..."
+- File: HospitalApp\Models\ErrorViewModel.cs
+  Symbols: [ErrorViewModel]
+  Preview: "namespace HospitalApp.Models; public class ErrorViewModel {   public string? RequestId { get; set; }   public bool ShowRequestId => !string.IsNullOrEm..."
+- File: HospitalApp\Properties\launchSettings.json
+  Preview: "{  '$schema': 'https://json.schemastore.org/launchsettings.json',  'profiles': {   'http': {    'commandName': 'Project',    'dotnetRunMessages': true..."
+- File: HospitalApp\Utilities\ValidationHelpers.cs
+  Symbols: [ValidationHelpers, IsWorkingDay]
+  Preview: "namespace HospitalApp.Utilities; public static class ValidationHelpers {     public static bool IsWorkingDay(DateTime date)   {     DayOfWeek day = da..."
+- File: HospitalApp\ViewModels\AppointmentBookingVM.cs.cs
+  Symbols: [AppointmentBookingVM]
+  Preview: "using HospitalApp.Models; namespace HospitalApp.ViewModels; public class AppointmentBookingVM {   public Doctor Doctor { get; set; } = null!;   public..."
+- File: HospitalApp\ViewModels\DoctorScheduleVM.cs.cs
+  Symbols: [DoctorScheduleVM]
+  Preview: "using HospitalApp.Models; namespace HospitalApp.ViewModels; public class DoctorScheduleVM {   public Doctor Doctor { get; set; } = null!;   public Lis..."
+- File: HospitalApp\ViewModels\PatientHistoryVM.cs.cs
+  Symbols: [PatientHistoryVM]
+  Preview: "using HospitalApp.Models; namespace HospitalApp.ViewModels; public class PatientHistoryVM {   public string PatientName { get; set; } = string.Empty; ..."
+- File: HospitalApp\DataAccess\Configurations\AppointmentEntityTypeConfiguration.cs
+  Symbols: [AppointmentEntityTypeConfiguration]
+  Preview: "using HospitalApp.Models; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Metadata.Builders; namespace HospitalApp.DataAccess..."
+- File: HospitalApp\DataAccess\Configurations\DoctorEntityTypeConfiguration.cs
+  Symbols: [DoctorEntityTypeConfiguration]
+  Preview: "using HospitalApp.Models; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Metadata.Builders; namespace HospitalApp.DataAccess..."
+- File: HospitalApp\Areas\Admin\Controllers\AppointmentsController.cs
+  Symbols: [AppointmentsController]
+  Preview: "using HospitalApp.DataAccess; using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore; namespace HospitalApp.Areas.Admin.Controllers; [Are..."
+- File: HospitalApp\Areas\Admin\Controllers\DoctorsController.cs
+  Symbols: [Create, Create, DeleteConfirmed, Delete, Details, Index, DoctorsController, DoctorsController, Edit, Edit]
+  Preview: "using HospitalApp.DataAccess; using HospitalApp.Models; using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore; namespace HospitalApp.Are..."
+- File: HospitalApp\Areas\Admin\Controllers\HomeController.cs
+  Symbols: [HomeController]
+  Preview: "using Microsoft.AspNetCore.Mvc; namespace HospitalApp.Areas.Admin.Controllers; [Area('Admin')] public class HomeController : Controller {   public IAc..."
+- File: HospitalApp\Areas\Doctor\Controllers\HomeController.cs
+  Symbols: [HomeController]
+  Preview: "using Microsoft.AspNetCore.Mvc; namespace HospitalApp.Areas.Doctor.Controllers; [Area('Doctor')] public class HomeController : Controller {   public I..."
+- File: HospitalApp\Areas\Doctor\Controllers\ScheduleController.cs
+  Symbols: [ScheduleController]
+  Preview: "using HospitalApp.DataAccess; using HospitalApp.ViewModels; using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore; namespace HospitalApp..."
+- File: HospitalApp\Areas\Patient\Controllers\BookingController.cs
+  Preview: "using HospitalApp.DataAccess; using HospitalApp.Models; using HospitalApp.Utilities; using HospitalApp.ViewModels; using Microsoft.AspNetCore.Mvc; usi..."
+- File: HospitalApp\Areas\Patient\Controllers\HistoryController.cs
+  Symbols: [HistoryController]
+  Preview: "using HospitalApp.DataAccess; using HospitalApp.ViewModels; using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore; namespace HospitalApp..."
+- File: HospitalApp\Areas\Patient\Controllers\HomeController.cs
+  Symbols: [HomeController]
+  Preview: "using Microsoft.AspNetCore.Mvc; namespace HospitalApp.Areas.Patient.Controllers; [Area('Patient')] public class HomeController : Controller {   public..."
